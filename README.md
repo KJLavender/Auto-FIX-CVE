@@ -40,7 +40,7 @@ For indirect (transitive) packages, `fix` uses npm and pnpm overrides, uv constr
 
 ## Install and run
 
-You need Node.js 22.12 or newer and a lockfile from the table above. `scan` needs network access to OSV and nothing else. `fix` also needs the project's own package manager and an LLM command-line tool (see [LLM backend](#llm-backend)).
+You need Node.js 22.12 or newer and a lockfile from the table above. `scan` needs network access to OSV and nothing else. `fix` also needs the project's own package manager and the Claude Code CLI (`claude`), logged in (see [LLM backend](#llm-backend)).
 
 Run it straight from GitHub:
 
@@ -317,13 +317,13 @@ The commands themselves run with the least they need:
 
 ## LLM backend
 
-The model is called through a local command-line tool in headless mode, with tools, settings and session history turned off. It uses your existing login, so you need no API key. `scan` without `--triage` does not call a model at all.
+By default the model is called through the Claude Code CLI (`claude -p`) in headless mode, with tools, settings and session history turned off. It uses your existing login, so you need no API key. `scan` without `--triage` does not call a model at all.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `AUTOFIX_MODEL` | set in `src/llm/backend.ts` | model id |
+| `AUTOFIX_MODEL` | `claude-sonnet-5-5` | model id |
 | `AUTOFIX_EFFORT` | `medium` | reasoning effort |
-| `AUTOFIX_LLM_BIN` | the CLI on `PATH` | path to the CLI executable |
+| `AUTOFIX_LLM_BIN` | `claude` | path to the CLI executable |
 | `AUTOFIX_POETRY`, `AUTOFIX_PIPENV` | `poetry`, `pipenv` | command to use, e.g. `uvx poetry` |
 | `AUTOFIX_PNPM`, `AUTOFIX_YARN` | `pnpm`, `yarn` | command to use, e.g. `npx pnpm@9` |
 

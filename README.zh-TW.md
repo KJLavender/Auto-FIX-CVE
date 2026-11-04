@@ -40,7 +40,7 @@ Python 目前不支援 backport。Python 的套件管理工具沒有安裝後的
 
 ## 安裝與執行
 
-需要 Node.js 22.12 以上，以及上表其中一種 lockfile。`scan` 只需要能連到 OSV 的網路。`fix` 另外需要專案本身的套件管理工具，以及一個 LLM 命令列工具（見 [LLM backend](#llm-backend)）。
+需要 Node.js 22.12 以上，以及上表其中一種 lockfile。`scan` 只需要能連到 OSV 的網路。`fix` 另外需要專案本身的套件管理工具，以及已登入的 Claude Code CLI（`claude`，見 [LLM backend](#llm-backend)）。
 
 直接從 GitHub 執行：
 
@@ -317,13 +317,13 @@ jobs:
 
 ## LLM backend
 
-模型是透過本機命令列工具以 headless 模式呼叫的，工具、設定與 session 歷史都已關閉。它使用你現有的登入，所以不需要 API key。不加 `--triage` 的 `scan` 完全不會呼叫模型。
+預設透過 Claude Code CLI（`claude -p`）以 headless 模式呼叫模型，工具、設定與 session 歷史都已關閉。它使用你現有的登入，所以不需要 API key。不加 `--triage` 的 `scan` 完全不會呼叫模型。
 
 | 變數 | 預設值 | 說明 |
 |---|---|---|
-| `AUTOFIX_MODEL` | 定義在 `src/llm/backend.ts` | 模型 id |
+| `AUTOFIX_MODEL` | `claude-sonnet-5-5` | 模型 id |
 | `AUTOFIX_EFFORT` | `medium` | 推理強度 |
-| `AUTOFIX_LLM_BIN` | `PATH` 上的 CLI | CLI 執行檔路徑 |
+| `AUTOFIX_LLM_BIN` | `claude` | CLI 執行檔路徑 |
 | `AUTOFIX_POETRY`、`AUTOFIX_PIPENV` | `poetry`、`pipenv` | 要用的指令，例如 `uvx poetry` |
 | `AUTOFIX_PNPM`、`AUTOFIX_YARN` | `pnpm`、`yarn` | 要用的指令，例如 `npx pnpm@9` |
 
